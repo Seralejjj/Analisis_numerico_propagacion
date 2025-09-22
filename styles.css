@@ -1,0 +1,262 @@
+:root {
+    --bg-color: #1a1a2e;
+    --card-purple: #4a4a75;
+    --card-teal: #2c5f78;
+    --text-color: #e0e0e0;
+    --accent-purple: #a67bbd;
+    --accent-teal: #6adbe0;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.background-circles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 15% 50%, var(--accent-purple) 0%, transparent 20%),
+                radial-gradient(circle at 85% 50%, var(--accent-teal) 0%, transparent 20%);
+    opacity: 0.15;
+    z-index: -1;
+    animation: fade-in 2s ease-in-out;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 0.15; }
+}
+
+.header {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: var(--text-color);
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 1.8em;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.card-purple h2 { color: var(--accent-purple); }
+.card-teal h2 { color: var(--accent-teal); }
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--card-purple);
+    border-radius: 15px;
+    box-shadow: 0 8px 16px var(--shadow-color);
+    padding: 30px;
+    width: 400px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px var(--shadow-color);
+}
+
+.card-teal { background-color: var(--card-teal); }
+
+.input-container {
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-container label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background-color: #333;
+    color: var(--text-color);
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.input-container input:focus {
+    border-color: var(--accent-purple);
+    outline: none;
+}
+
+.btn {
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.btn-purple { background-color: var(--accent-purple); }
+.btn-teal { background-color: var(--accent-teal); }
+
+.resultado {
+    margin-top: 25px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.resultado.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* -------------------------------------------------------------------------------------- */
+/* ESTILOS Y ANIMACIONES SIMULANDO UN GIF                                                 */
+/* -------------------------------------------------------------------------------------- */
+.gif-container {
+    height: 100px;
+    width: 100%;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animación de partículas para el decaimiento radiactivo */
+.particle, .particle-2, .particle-3 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    background-color: var(--accent-purple);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: decay-and-fade 4s infinite ease-out;
+}
+.particle-2 {
+    width: 12px;
+    height: 12px;
+    background-color: #b97aee;
+    animation-delay: 1.5s;
+}
+.particle-3 {
+    width: 10px;
+    height: 10px;
+    background-color: #d1b4ee;
+    animation-delay: 3s;
+}
+
+@keyframes decay-and-fade {
+    0% { transform: scale(1) translate(-50%, -50%); opacity: 1; }
+    50% { transform: scale(0.5) translate(300%, 0%); opacity: 0.5; }
+    100% { transform: scale(0.1) translate(100%, -500%); opacity: 0; }
+}
+
+/* Animación de termómetro para el enfriamiento */
+.enfriamiento-gif {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.termometro {
+    width: 30px;
+    height: 80px;
+    background-color: #f0f0f0;
+    border-radius: 10px 10px 5px 5px;
+    position: relative;
+    border: 2px solid #555;
+    overflow: hidden;
+}
+.termometro::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 15px;
+    background-color: #ff4500;
+    border-radius: 50%;
+}
+.liquido {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #ff4500, #ff8c00, #ff6347);
+    animation: cooling 5s infinite;
+}
+@keyframes cooling {
+    0% { height: 100%; background: linear-gradient(to top, #ff4500, #ff8c00, #ff6347); }
+    50% { height: 50%; background: linear-gradient(to top, #b22222, #b59e66); }
+    100% { height: 20%; background: linear-gradient(to top, #87ceeb, #5f9ea0); }
+}
+
+/* Media Queries para Responsividad */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .card {
+        width: 90%;
+        padding: 25px;
+    }
+    .header h1 {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5em;
+    }
+    .card {
+        width: 95%;
+        padding: 20px;
+    }
+    .input-container input, .btn {
+        font-size: 0.9em;
+    }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Física Interactiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="background-circles"></div>
+
+    <header class="header">
+        <h1>Calculadora de Fenómenos Físicos</h1>
+        <p>Ticona Llusco Sergio Alejandro</p>
+    </header>
+
+    <main class="container">
+        <div class="card card-purple" id="ejercicio1">
+            <h2>Decaimiento del Carbono-14</h2>
+            <div class="gif-container">
+                <div class="particle"></div>
+                <div class="particle particle-2"></div>
+                <div class="particle particle-3"></div>
+            </div>
+            <div class="input-container">
+                <label for="vidaMedia">Vida Media (años):</label>
+                <input type="number" id="vidaMedia" value="5730" step="any">
+            </div>
+            <div class="input-container">
+                <label for="porcentajeRestante">Porcentaje Restante (%):</label>
+                <input type="number" id="porcentajeRestante" value="77.45" step="any">
+            </div>
+            <button class="btn btn-purple" onclick="resolverEjercicio1()">Calcular Edad</button>
+            <div class="resultado" id="resultado1"></div>
+        </div>
+
+        <div class="card card-teal" id="ejercicio2">
+            <h2>Ley de Enfriamiento de Newton</h2>
+            <div class="gif-container enfriamiento-gif">
+                <div class="termometro">
+                    <div class="liquido"></div>
+                </div>
+            </div>
+            <div class="input-container">
+                <label for="tempAmbiente">Temp. Ambiente (°F):</label>
+                <input type="number" id="tempAmbiente" value="69" step="any">
+            </div>
+            <div class="input-container">
+                <label for="temp1">Temp. 1ra medición (°F):</label>
+                <input type="number" id="temp1" value="79.5" step="any">
+            </div>
+            <div class="input-container">
+                <label for="temp2">Temp. 2da medición (°F):</label>
+                <input type="number" id="temp2" value="78.0" step="any">
+            </div>
+            <div class="input-container">
+                <label for="tempMuerte">Temp. del cuerpo (°F):</label>
+                <input type="number" id="tempMuerte" value="98.6" step="any">
+            </div>
+            <button class="btn btn-teal" onclick="resolverEjercicio2()">Calcular Hora</button>
+            <div class="resultado" id="resultado2"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
